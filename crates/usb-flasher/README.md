@@ -1,5 +1,8 @@
 # usb-flasher (`chimera-boot`)
 
+[![chimera-boot](https://img.shields.io/crates/v/chimera-boot?style=flat-square&label=chimera-boot)](https://crates.io/crates/chimera-boot)
+[![Workspace checks](https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&style=flat-square&label=workspace%20CI)](https://github.com/theworker02/chimera/actions/workflows/ci.yml)
+
 Chimera Boot-Sovereign — Rufus-grade **safety-gated** USB flash / recovery engine.
 
 ## ⚠️ Data-loss warning

@@ -1,5 +1,8 @@
 # Chimera Nano-Kernel (CNK)
 
+[![chimera-nano-kernel](https://img.shields.io/crates/v/chimera-nano-kernel?style=flat-square&label=chimera-nano-kernel)](https://crates.io/crates/chimera-nano-kernel)
+[![Workspace checks](https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&style=flat-square&label=workspace%20CI)](https://github.com/theworker02/chimera/actions/workflows/ci.yml)
+
 Silicon-agnostic `no_std` + `alloc` execution matrix for Chimera Phase 6.
 
 ## Features
