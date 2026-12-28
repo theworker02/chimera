@@ -24,6 +24,7 @@ $Crates = @(
     "chimera-inference-engine",
     "chimera-policy-engine",
     "chimera-consensus-dag",
+    "chimera-sql",
     "chimera-audit-ledger",
     "chimera-storage-cas",
     "chimera-network-bridge",
@@ -66,24 +67,16 @@ function Wait-ForIndex([string]$Name, [string]$Ver) {
     throw "timed out waiting for $Name@$Ver on crates.io"
 }
 
+if ($DryRun) {
+    Write-Host "==> Package and verify workspace archives together (no upload)"
+    cargo package --workspace --exclude chimera-guest --locked --allow-dirty
+    if ($LASTEXITCODE -ne 0) { throw "workspace packaging failed" }
+    return
+}
+
 foreach ($crate in $Crates) {
     Write-Host "==> ${Mode}: $crate"
-    if ($DryRun) {
-        $oldEap = $ErrorActionPreference
-        $ErrorActionPreference = "Continue"
-        $out = cargo publish -p $crate --dry-run --allow-dirty 2>&1 | Out-String
-        $code = $LASTEXITCODE
-        $ErrorActionPreference = $oldEap
-        Write-Host ($out.Split("`n") | Select-Object -Last 15 | Out-String)
-        if ($code -eq 0) { continue }
-        if ($out -match 'no matching package named') {
-            Write-Host "    note: dependency not yet on crates.io (first-release). Falling back to cargo check -p $crate"
-            cargo check -p $crate
-            if ($LASTEXITCODE -ne 0) { throw "check failed for $crate" }
-            continue
-        }
-        throw "dry-run failed for $crate"
-    } else {
+    if ($Execute) {
         # crates.io rate-limits *new* crate publishes (a short burst, then roughly
         # one per 10 minutes). A 429 is expected for a large first release, so wait
         # out the server-supplied deadline and retry rather than aborting a release

@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./assets/brand/chimera-banner.svg" alt="Chimera Ã¢â‚¬â€ decentralized peer-to-peer compute mesh" width="100%"/>
+  <img src="./assets/brand/chimera-banner.svg" alt="Chimera — decentralized peer-to-peer compute mesh" width="100%"/>
 </p>
 
 <p align="center">
   <a href="https://github.com/theworker02/chimera/actions"><img src="https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&label=CI" alt="CI"/></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Proprietary%20(source--available)-00F0FF?labelColor=0A0A0C" alt="License: MIT"/></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Proprietary%20(source--available)-00F0FF?labelColor=0A0A0C" alt="License: Proprietary"/></a>
   <a href="https://crates.io/crates/chimera-mesh"><img src="https://img.shields.io/badge/crates.io-chimera--mesh-FFB800?labelColor=0A0A0C" alt="crates.io"/></a>
   <a href="https://theworker02.github.io/chimera/"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-00F0FF?labelColor=0A0A0C" alt="Docs"/></a>
   <a href="./CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/code%20of%20conduct-Contributor%20Covenant-FFB800?labelColor=0A0A0C" alt="Code of Conduct"/></a>
@@ -12,7 +12,7 @@
 
 # Chimera
 
-**Chimera** turns LAN or secure-mesh machines into a unified virtual compute cluster Ã¢â‚¬â€ no master server, no control plane. Peers gossip, steal work, execute Wasm in a sandbox, stream content-addressed data, share memory pages, and negotiate jobs through local agents.
+**Chimera** turns LAN or secure-mesh machines into a unified virtual compute cluster — no master server, no control plane. Peers gossip, steal work, execute Wasm in a sandbox, stream content-addressed data, share memory pages, and negotiate jobs through local agents.
 
 ## Architecture
 
@@ -53,46 +53,40 @@ flowchart TB
 | Phase | Capability |
 |---|---|
 | 1 | Gossip discovery, QUIC/TCP, work-stealing, Wasmtime, mmap pipeline, heartbeats/checkpoints, Ratatui TUI |
-| 2 | ChimeraFS Ã¢â‚¬â€ CAS, DHT, prefetch, VirtualMount |
-| 3 | ChimeraMEM Ã¢â‚¬â€ DSM, Wasm migration, CRDTs, tiering |
+| 2 | ChimeraFS — CAS, DHT, prefetch, VirtualMount |
+| 3 | ChimeraMEM — DSM, Wasm migration, CRDTs, tiering |
 | 4 | Agents, intents, self-healing, ed25519 receipts |
 | 5 | Brand system, ADRs/RFCs, docs, CI |
-| 6 | **Chimera Nano-Kernel** Ã¢â‚¬â€ `no_std` core, wasmi tier, smoltcp framing, ML-KEM/ML-DSA handshake, deterministic replay |
-| 7 | Enterprise mgmt Ã¢â‚¬â€ REST portal, RBAC, audit, join tokens, chimeractl, SDKs |
-| 8 | **Chimera Nexus** Ã¢â‚¬â€ frame-budget RT scheduler, distributed ECS, C ABI / WIT |
-| 9 | **Nexus Core** Ã¢â‚¬â€ Wasm function gateway, DHT registry routing, Raft KV, autoscaler, `chimeractl up` |
-| 10 | **WorldOS** Ã¢â‚¬â€ MeshShell SPA, Freight packages, credit ledger, TCP bridge, CRDT collab |
-| 11 | **Sovereign** Ã¢â‚¬â€ chimera-usb, WebGL dash, TEE/mTLS, retro-scaling, continuity |
-| 12 | **Omniverse** Ã¢â‚¬â€ 28 modular crates/packages (`crates/` + `packages/`) |
-| 14 | **Boot-Sovereign** Ã¢â‚¬â€ safety-gated USB flash/recovery (`chimera-boot`) |
-| 15 | **Distribution** Ã¢â‚¬â€ crates.io naming, release pipeline, mdBook, binstall/brew |
+| 6 | **Chimera Nano-Kernel** — `no_std` core, wasmi tier, smoltcp framing, ML-KEM/ML-DSA handshake, deterministic replay |
+| 7 | Enterprise mgmt — REST portal, RBAC, audit, join tokens, chimeractl, SDKs |
+| 8 | **Chimera Nexus** — frame-budget RT scheduler, distributed ECS, C ABI / WIT |
+| 9 | **Nexus Core** — Wasm function gateway, DHT registry routing, Raft KV, autoscaler, `chimeractl up` |
+| 10 | **WorldOS** — MeshShell SPA, Freight packages, credit ledger, TCP bridge, CRDT collab |
+| 11 | **Sovereign** — chimera-usb, WebGL dash, TEE/mTLS, retro-scaling, continuity |
+| 12 | **Omniverse** — 28 modular crates/packages (`crates/` + `packages/`) |
+| 14 | **Boot-Sovereign** — safety-gated USB flash/recovery (`chimera-boot`) |
+| 15 | **Distribution** — crates.io naming, release pipeline, mdBook, binstall/brew |
 
-## Install
+## Check a local fabric
+
+The source workspace is **0.2.0**. The GitHub v1.0.0 release covers documentation
+and branding. The older crates.io 0.1.0 CLI lacks the commands below. Review the
+[current license](LICENSE) before using this checkout.
 
 ```bash
-# From crates.io (after a real release)
-cargo install chimeractl
-cargo install chimera-boot
-cargo install chimera-mesh --bin chimera
+# Preview two nodes without starting processes or writing node data
+cargo run --locked -p chimeractl -- up --nodes 2 --plan
 
-# Or fetch GitHub Release binaries (matches release.yml artifact names)
-cargo binstall chimeractl
-cargo binstall chimera-boot
+# Start from the repository root. Ctrl-C stops the managed nodes.
+cargo run --locked -p chimeractl -- up --nodes 2
 
-# Homebrew (tap lives in a separate homebrew-chimera repo; formula template in packaging/)
-# brew tap theworker02/chimera && brew install chimeractl
-
-# Prebuilt: download chimeractl-<platform> / chimera-boot-<platform> from GitHub Releases
-# See RELEASING.md for the exact artifact matrix and checksums.
+# In a second terminal, inspect each local management endpoint
+cargo run --locked -p chimeractl -- doctor --nodes 2 --json
 ```
 
-Umbrella library package: **`chimera-mesh`** (the name `chimera` is taken on crates.io). Depend with:
-
-```toml
-chimera = { version = "0.1", package = "chimera-mesh" }
-```
-
-Docs: [ADR-0024](./docs/adr/0024-distribution-publishing.md) Ã‚Â· [RELEASING.md](./RELEASING.md)
+The CLI checks the reported name, status and wire version of every management
+endpoint before announcing readiness. See [local diagnostics](crates/cli-tool/README.md)
+for ports, timeouts and limits, and [release checks](RELEASING.md) for packaging.
 
 <!-- CRATES-IO-START -->
 ## Crates.io packages
@@ -143,9 +137,9 @@ All publishable workspace crates at **v0.1.0** on [crates.io](https://crates.io)
 Regenerated by `scripts/sync-crates-readme` (idempotent HTML comment markers).
 <!-- CRATES-IO-END -->
 
-## Phase 14 Ã¢â‚¬â€ Chimera Boot-Sovereign
+## Phase 14 — Chimera Boot-Sovereign
 
-> **Ã¢Å¡Â  DATA LOSS WARNING:** `chimera-boot` can wipe disks. Defaults keep **dry-run ON**. Physical writes require `--yes-i-understand-this-destroys-data` **and** `--no-dry-run`, and **hard-refuse** non-removable/system disks. Automated tests use **file-backed images only**. **Real-hardware flashing is UNTESTED.**
+> **⚠ DATA LOSS WARNING:** `chimera-boot` can wipe disks. Defaults keep **dry-run ON**. Physical writes require `--yes-i-understand-this-destroys-data` **and** `--no-dry-run`, and **hard-refuse** non-removable/system disks. Automated tests use **file-backed images only**. **Real-hardware flashing is UNTESTED.**
 
 Crate: [`crates/usb-flasher/`](./crates/usb-flasher/) (package `chimera-boot`). ADR: [ADR-0023](./docs/adr/0023-boot-sovereign-safety.md).
 
@@ -153,7 +147,7 @@ Crate: [`crates/usb-flasher/`](./crates/usb-flasher/) (package `chimera-boot`). 
 |---|---|
 | `FileImageTarget` + GPT/MBR/FAT32 round-trips | **working** (file images) |
 | ISO / payload stream + BLAKE3 verify | **working** (file images) |
-| `PhysicalDiskTarget` (Windows/Linux) | **implemented, gated** Ã¢â‚¬â€ **UNTESTED on hardware** |
+| `PhysicalDiskTarget` (Windows/Linux) | **implemented, gated** — **UNTESTED on hardware** |
 | NTFS format | **roadmap / OS-delegated** (honest error) |
 | EFI/MBR bootloader blobs | **user-supplied paths only** (none bundled) |
 | `chimeractl usb list` | **working** (read-only; safe to run) |
@@ -162,14 +156,14 @@ Crate: [`crates/usb-flasher/`](./crates/usb-flasher/) (package `chimera-boot`). 
 
 ```bash
 cargo test -p chimera-boot
-cargo run -p cli-tool -- usb list
-# Lab flash (SAFE Ã¢â‚¬â€ file image):
-cargo run -p cli-tool -- usb flash --image --target ./data/lab-usb.img --payload ./payload.bin --no-dry-run
+cargo run -p chimeractl -- usb list
+# Lab flash (SAFE — file image):
+cargo run -p chimeractl -- usb flash --image --target ./data/lab-usb.img --payload ./payload.bin --no-dry-run
 ```
 
-## Phase 12 Ã¢â‚¬â€ Chimera Omniverse (28 modules)
+## Phase 12 — Chimera Omniverse (28 modules)
 
-Phases 1Ã¢â‚¬â€œ11 logic is split into **exactly 28** independently usable modules. Rust libraries/binaries live under [`crates/`](./crates/); SDKs, GitOps, UI, and audio live under [`packages/`](./packages/). The root `chimera` package composes them into the full mesh node. Rationale and acyclic layering: [ADR-0022](./docs/adr/0022-omniverse-modules.md).
+Phases 1–11 logic is split into **exactly 28** independently usable modules. Rust libraries/binaries live under [`crates/`](./crates/); SDKs, GitOps, UI, and audio live under [`packages/`](./packages/). The root `chimera` package composes them into the full mesh node. Rationale and acyclic layering: [ADR-0022](./docs/adr/0022-omniverse-modules.md).
 
 ```mermaid
 flowchart TB
@@ -264,7 +258,7 @@ cargo build --release --workspace
 cargo check -p chimera-nano-kernel --no-default-features --target thumbv7em-none-eabihf
 ```
 
-## Phase 6 Ã¢â‚¬â€ Chimera Nano-Kernel (CNK)
+## Phase 6 — Chimera Nano-Kernel (CNK)
 
 Silicon-agnostic execution matrix in [`crates/core-nano/`](./crates/core-nano/):
 
@@ -282,37 +276,37 @@ cargo check -p chimera-nano-kernel --no-default-features --target thumbv7em-none
 | wasmi interpreter tier | **Runnable** |
 | ML-KEM-768 + ML-DSA-65 hybrid envelope + puzzles | **Tested on host** |
 | smoltcp simulated device framing | **Tested** (QUIC-over-smoltcp **not** implemented) |
-| UEFI / Cortex-M / RISC-V boots | **Scaffolding only** Ã¢â‚¬â€ see [docs/guides/cnk-targets.md](./docs/guides/cnk-targets.md) |
+| UEFI / Cortex-M / RISC-V boots | **Scaffolding only** — see [docs/guides/cnk-targets.md](./docs/guides/cnk-targets.md) |
 
-Docs: [ADR-0006](./docs/adr/0006-chimera-nano-kernel.md) Ã‚Â· [ADR-0007](./docs/adr/0007-pq-hybrid-handshake.md) Ã‚Â· [ADR-0008](./docs/adr/0008-deterministic-replay.md) Ã‚Â· [RFC-0003](./docs/rfc/0003-cnk-pq-frames.md)
+Docs: [ADR-0006](./docs/adr/0006-chimera-nano-kernel.md) · [ADR-0007](./docs/adr/0007-pq-hybrid-handshake.md) · [ADR-0008](./docs/adr/0008-deterministic-replay.md) · [RFC-0003](./docs/rfc/0003-cnk-pq-frames.md)
 
-## Phase 7 Ã¢â‚¬â€ Enterprise management
+## Phase 7 — Enterprise management
 
 Management API (default `http://127.0.0.1:7600`): health, Prometheus `/metrics`, intents, assets, join tokens, audit. Auth demo: `Authorization: Bearer admin:ops`.
 
 ```bash
 cargo run --bin chimera -- --name alpha --no-tui --mgmt-bind 127.0.0.1:7600
-cargo run -p cli-tool -- status
+cargo run -p chimeractl -- status
 ```
 
-Docs: [ADR-0009](./docs/adr/0009-observability.md) Ã‚Â· [ADR-0010](./docs/adr/0010-mgmt-rbac-sdks.md) Ã‚Â· [ADR-0011](./docs/adr/0011-deployment.md) Ã‚Â· [RFC-0004](./docs/rfc/0004-protocol-versioning.md)
+Docs: [ADR-0009](./docs/adr/0009-observability.md) · [ADR-0010](./docs/adr/0010-mgmt-rbac-sdks.md) · [ADR-0011](./docs/adr/0011-deployment.md) · [RFC-0004](./docs/rfc/0004-protocol-versioning.md)
 
-## Phase 8 Ã¢â‚¬â€ Chimera Nexus (real-time interop)
+## Phase 8 — Chimera Nexus (real-time interop)
 
-Host crate [`crates/scheduler-rt/`](./crates/scheduler-rt/) (`chimera-nexus`): sub-16ms frame scheduler, ECS on TxLog, client prediction, C ABI + WIT. Engine embeds (Godot/Unreal) are **scaffolding** Ã¢â‚¬â€ unit-tested host APIs only.
+Host crate [`crates/scheduler-rt/`](./crates/scheduler-rt/) (`chimera-nexus`): sub-16ms frame scheduler, ECS on TxLog, client prediction, C ABI + WIT. Engine embeds (Godot/Unreal) are **scaffolding** — unit-tested host APIs only.
 
 ```bash
 cargo test -p chimera-nexus
 ```
 
-## Phase 9 Ã¢â‚¬â€ Nexus Core (distributed application mesh)
+## Phase 9 — Nexus Core (distributed application mesh)
 
 Wasm function gateway, latency-aware registry routing, compact Raft KV, autoscaler + traffic shedder, and `chimeractl up`.
 
 | Surface | Status |
 |---|---|
 | Wasm deploy / invoke (Wasmtime, fuel + memory caps) | **Working** |
-| Service registry + failover routing | **Working** (userspace Ã¢â‚¬â€ **not** IP anycast) |
+| Service registry + failover routing | **Working** (userspace — **not** IP anycast) |
 | Raft KV (+ host imports `chimera.kv_*`) | **Working** (in-process / lab replication) |
 | Autoscaler + priority shedder (RT priority >= 200) | **Working** (unit-tested) |
 | `chimeractl up` / `deploy` / `invoke` / `logs` / `scale` | **Working** on Windows |
@@ -324,22 +318,22 @@ Wasm function gateway, latency-aware registry routing, compact Raft KV, autoscal
 
 ```bash
 # 1) Build CLI + node
-cargo build -p cli-tool --release
+cargo build -p chimeractl --release
 cargo build --bin chimera --release
 
 # 2) One-click local fabric (foreground; Ctrl-C tears down)
 ./target/release/chimeractl.exe up --nodes 1 --chimera-bin ./target/release/chimera.exe
 
-# 3Ã¢â‚¬â€œ4) Deploy demo add1 Wasm and invoke (input 0x29 -> 42)
+# 3–4) Deploy demo add1 Wasm and invoke (input 0x29 -> 42)
 ./target/release/chimeractl.exe deploy demo --name add1
 ./target/release/chimeractl.exe invoke --function add1 --input-hex 29
 ```
 
-Docs: [ADR-0012](./docs/adr/0012-function-gateway.md) Ã‚Â· [ADR-0013](./docs/adr/0013-raft-kv.md) Ã‚Â· [ADR-0014](./docs/adr/0014-service-routing.md) Ã‚Â· [RFC-0005](./docs/rfc/0005-nexus-gateway.md)
+Docs: [ADR-0012](./docs/adr/0012-function-gateway.md) · [ADR-0013](./docs/adr/0013-raft-kv.md) · [ADR-0014](./docs/adr/0014-service-routing.md) · [RFC-0005](./docs/rfc/0005-nexus-gateway.md)
 
-## Phase 10 Ã¢â‚¬â€ WorldOS (decentralized hypergrid environment)
+## Phase 10 — WorldOS (decentralized hypergrid environment)
 
-Grounded P2P OS surfaces on the existing mesh Ã¢â‚¬â€ not planet-scale marketing claims.
+Grounded P2P OS surfaces on the existing mesh — not planet-scale marketing claims.
 
 | Surface | Status |
 |---|---|
@@ -357,14 +351,14 @@ Grounded P2P OS surfaces on the existing mesh Ã¢â‚¬â€ not planet-scal
 cargo run --bin chimera -- --name world --no-tui
 # open http://127.0.0.1:7600/meshshell
 
-cargo run -p cli-tool -- freight publish demo --name add1 --version 0.1.0
-cargo run -p cli-tool -- freight install add1 --version 0.1.0
-cargo run -p cli-tool -- freight run add1 --input-hex 29
+cargo run -p chimeractl -- freight publish demo --name add1 --version 0.1.0
+cargo run -p chimeractl -- freight install add1 --version 0.1.0
+cargo run -p chimeractl -- freight run add1 --input-hex 29
 ```
 
-Docs: [ADR-0015](./docs/adr/0015-freight.md) Ã‚Â· [ADR-0016](./docs/adr/0016-credit-economy.md) Ã‚Â· [ADR-0017](./docs/adr/0017-mesh-bridging.md) Ã‚Â· [RFC-0006](./docs/rfc/0006-worldos.md)
+Docs: [ADR-0015](./docs/adr/0015-freight.md) · [ADR-0016](./docs/adr/0016-credit-economy.md) · [ADR-0017](./docs/adr/0017-mesh-bridging.md) · [RFC-0006](./docs/rfc/0006-worldos.md)
 
-## Phase 11 Ã¢â‚¬â€ Chimera Sovereign
+## Phase 11 — Chimera Sovereign
 
 Enterprise/security surfaces grounded in testable software. Hardware TEE / Vulkan / driverless USB are labeled honestly.
 
@@ -378,17 +372,17 @@ Enterprise/security surfaces grounded in testable software. Hardware TEE / Vulka
 | mTLS-over-QUIC lab helpers + tests | **Working** |
 | Default LAN QUIC (no client cert) | **Working** (compat) |
 | Retro-scaling policy (JIT vs wasmi) | **Working** |
-| Continuity / partition recovery tests | **Working** (data loss prevention via replay Ã¢â‚¬â€ not wire ZPL) |
+| Continuity / partition recovery tests | **Working** (data loss prevention via replay — not wire ZPL) |
 | Driverless USB autostart | **Roadmap** |
 
 ```bash
-cargo run -p usb-daemon -- --benchmark-startup --root ./data/usb-lab
-# example measured on this Windows host (debug/release vary): ~100Ã¢â‚¬â€œ150ms portable init Ã¢â‚¬â€ always re-measure
+cargo run -p chimera-usb-daemon -- --benchmark-startup --root ./data/usb-lab
+# example measured on this Windows host (debug/release vary): ~100–150ms portable init — always re-measure
 cargo run --bin chimera -- --name sovereign --no-tui
 # open http://127.0.0.1:7600/meshshell -> Sovereign Dash
 ```
 
-Docs: [ADR-0018](./docs/adr/0018-tee-attestation.md) Ã‚Â· [ADR-0019](./docs/adr/0019-mtls-quic.md) Ã‚Â· [ADR-0020](./docs/adr/0020-retro-scaling.md) Ã‚Â· [ADR-0021](./docs/adr/0021-continuity.md) Ã‚Â· [RFC-0007](./docs/rfc/0007-sovereign.md) Ã‚Â· [ADR-0022](./docs/adr/0022-omniverse-modules.md)
+Docs: [ADR-0018](./docs/adr/0018-tee-attestation.md) · [ADR-0019](./docs/adr/0019-mtls-quic.md) · [ADR-0020](./docs/adr/0020-retro-scaling.md) · [ADR-0021](./docs/adr/0021-continuity.md) · [RFC-0007](./docs/rfc/0007-sovereign.md) · [ADR-0022](./docs/adr/0022-omniverse-modules.md)
 
 
 ## Quickstart
@@ -415,8 +409,8 @@ cargo run -- --wasm target/wasm32-unknown-unknown/release/chimera_guest.wasm --d
 
 ## Brand
 
-Palette: **void** `#0A0A0C` Ã‚Â· **electric cyan** `#00F0FF` Ã‚Â· **warning amber** `#FFB800`  
-Guidelines & SVG lockups: [`brand/brand.md`](./brand/brand.md) Ã‚Â· [`assets/brand/`](./assets/brand/)
+Palette: **void** `#0A0A0C` · **electric cyan** `#00F0FF` · **warning amber** `#FFB800`
+Guidelines & SVG lockups: [`brand/brand.md`](./brand/brand.md) · [`assets/brand/`](./assets/brand/)
 
 | Asset | Preview |
 |---|---|
@@ -433,9 +427,9 @@ Guidelines & SVG lockups: [`brand/brand.md`](./brand/brand.md) Ã‚Â· [`asset
 
 ## Documentation
 
-- ADRs: [`docs/adr/`](./docs/adr/) Ã¢â‚¬â€ QUIC, Wasmtime, CAS, DSM, agents, CNK, PQ, determinism, gateway, Raft, routing, Omniverse modules
-- RFCs: [`docs/rfc/`](./docs/rfc/) Ã¢â‚¬â€ wire protocol, receipts, CNK/PQ frames, Nexus gateway
-- Guides: [local mesh](./docs/guides/local-mesh.md) Ã‚Â· [Wasm guests](./docs/guides/wasm-guest.md) Ã‚Â· [CNK targets](./docs/guides/cnk-targets.md) Ã‚Â· [contributing](./docs/guides/contributing.md)
+- ADRs: [`docs/adr/`](./docs/adr/) — QUIC, Wasmtime, CAS, DSM, agents, CNK, PQ, determinism, gateway, Raft, routing, Omniverse modules
+- RFCs: [`docs/rfc/`](./docs/rfc/) — wire protocol, receipts, CNK/PQ frames, Nexus gateway
+- Guides: [local mesh](./docs/guides/local-mesh.md) · [Wasm guests](./docs/guides/wasm-guest.md) · [CNK targets](./docs/guides/cnk-targets.md) · [contributing](./docs/guides/contributing.md)
 - Book (Pages): [theworker02.github.io/chimera/book](https://theworker02.github.io/chimera/book/)
 
 ## Features (optional)
@@ -450,7 +444,7 @@ cargo check --features ml-agent      # ML agent stub
 
 ## License
 
-**Source-available proprietary** â€” evaluation under [LICENSE](./LICENSE); commercial / production use via [COMMERCIAL.md](./COMMERCIAL.md). See [LICENSE_TRANSITION_NOTICE.md](./LICENSE_TRANSITION_NOTICE.md) and [NOTICE](./NOTICE).
+**Source-available proprietary** — evaluation under [LICENSE](./LICENSE); commercial / production use via [COMMERCIAL.md](./COMMERCIAL.md). See [LICENSE_TRANSITION_NOTICE.md](./LICENSE_TRANSITION_NOTICE.md) and [NOTICE](./NOTICE).
 
 
 ---
