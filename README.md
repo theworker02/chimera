@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/theworker02/chimera/actions"><img src="https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&label=CI" alt="CI"/></a>
+  <a href="https://github.com/theworker02/chimera/releases/latest"><img src="https://img.shields.io/github/v/release/theworker02/chimera?label=release&amp;sort=date" alt="Latest release"/></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Proprietary%20(source--available)-00F0FF?labelColor=0A0A0C" alt="License: Proprietary"/></a>
   <a href="https://crates.io/crates/chimera-mesh"><img src="https://img.shields.io/badge/crates.io-chimera--mesh-FFB800?labelColor=0A0A0C" alt="crates.io"/></a>
   <a href="https://theworker02.github.io/chimera/"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-00F0FF?labelColor=0A0A0C" alt="Docs"/></a>
@@ -13,6 +14,8 @@
 # Chimera
 
 **Chimera** turns LAN or secure-mesh machines into a unified virtual compute cluster — no master server, no control plane. Peers gossip, steal work, execute Wasm in a sandbox, stream content-addressed data, share memory pages, and negotiate jobs through local agents.
+
+[Check a local fabric](#check-a-local-fabric) · [Download binaries](https://github.com/theworker02/chimera/releases/latest) · [Rust packages](#cratesio-packages) · [Handbook](https://theworker02.github.io/chimera/book/)
 
 ## Architecture
 
@@ -69,8 +72,7 @@ flowchart TB
 
 ## Check a local fabric
 
-The source workspace is **0.3.0** and requires Rust 1.88 or later. The GitHub v1.0.0 release covers documentation
-and branding. The older crates.io 0.1.0 CLI lacks the commands below. Review the
+The source workspace is **0.3.0** and requires Rust 1.88 or later. Get the [0.3.0 binaries and checksums](https://github.com/theworker02/chimera/releases/tag/v0.3.0) or install the [CLI from crates.io](https://crates.io/crates/chimeractl) with `cargo install chimeractl --version 0.3.0 --locked`. Review the
 [current license](LICENSE) before using this checkout.
 
 ```bash
@@ -447,26 +449,4 @@ cargo check --features ml-agent      # ML agent stub
 
 **Source-available proprietary** — evaluation under [LICENSE](./LICENSE); commercial / production use via [COMMERCIAL.md](./COMMERCIAL.md). See [LICENSE_TRANSITION_NOTICE.md](./LICENSE_TRANSITION_NOTICE.md) and [NOTICE](./NOTICE).
 
-
----
-
-## License & acquisition
-
-This project is **proprietary**. Production use, redistribution, and commercial deployment require a written commercial license or completed acquisition. See [LICENSE](./LICENSE) and [ACQUISITION.md](./ACQUISITION.md). Contact [@theworker02](https://github.com/theworker02).
-
-## Acquisition diligence
-
-Buyer-facing diligence materials live in [docs/acquisition/](./docs/acquisition/). Commercial licensing contact path: [COMMERCIAL.md](./COMMERCIAL.md).
-
-## Badges & release notes
-
-| Badge | Meaning |
-| --- | --- |
-| docs live | Public documentation / Pages surface for `chimera` |
-| release v1.0.0 | Stable tagged release with narrative notes |
-| license | See repository `LICENSE` for terms |
-| status maintained | Actively kept in the @theworker02 portfolio |
-| version 1.0.0 | Documentation and brand completeness milestone |
-| pages enabled | Site intended at `https://theworker02.github.io/chimera/` |
-
-Detailed narrative for the stable line lives in [CHANGELOG.md](./CHANGELOG.md) and the [v1.0.0 GitHub Release](https://github.com/theworker02/chimera/releases/tag/v1.0.0).
+See [release history](CHANGELOG.md) for software changes. The [v1.0.0 documentation release](https://github.com/theworker02/chimera/releases/tag/v1.0.0) covers branding and documentation.

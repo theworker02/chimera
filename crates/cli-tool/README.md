@@ -1,5 +1,8 @@
 # chimeractl
 
+[![chimeractl](https://img.shields.io/crates/v/chimeractl?style=flat-square&label=chimeractl)](https://crates.io/crates/chimeractl)
+[![Workspace checks](https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&style=flat-square&label=workspace%20CI)](https://github.com/theworker02/chimera/actions/workflows/ci.yml)
+
 Manage a Chimera mesh from the command line. From the source workspace run
 `cargo test --locked -p chimeractl` or `cargo run --locked -p chimeractl -- --help`.
 
