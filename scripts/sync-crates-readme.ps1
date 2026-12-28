@@ -27,6 +27,7 @@ $Crates = @(
     "chimera-inference-engine",
     "chimera-policy-engine",
     "chimera-consensus-dag",
+    "chimera-sql",
     "chimera-audit-ledger",
     "chimera-storage-cas",
     "chimera-network-bridge",
@@ -58,6 +59,7 @@ $Groups = [ordered]@{
         "chimera-storage-cas",
         "chimera-fuser-mount",
         "chimera-consensus-dag",
+        "chimera-sql",
         "chimera-network-bridge",
         "chimera-compiler-jit"
     )

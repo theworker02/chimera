@@ -46,6 +46,7 @@ CRATES=(
   chimera-inference-engine
   chimera-policy-engine
   chimera-consensus-dag
+  chimera-sql
   chimera-audit-ledger
   chimera-storage-cas
   chimera-network-bridge
@@ -149,7 +150,7 @@ SECTION_FILE="$(mktemp)"
     chimera-nano-kernel chimera-crypto-quantum chimera-transport-quic chimera-dht-routing
   emit_group "Execution" \
     chimera-wasm-runtime chimera-memory-fabric chimera-storage-cas chimera-fuser-mount \
-    chimera-consensus-dag chimera-network-bridge chimera-compiler-jit
+    chimera-consensus-dag chimera-sql chimera-network-bridge chimera-compiler-jit
   emit_group "Intelligence" \
     chimera-nexus chimera-agent-swarm chimera-inference-engine chimera-telemetry-otel
   emit_group "Security" \
