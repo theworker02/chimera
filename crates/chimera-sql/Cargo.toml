@@ -11,7 +11,7 @@ rust-version.workspace = true
 readme = "README.md"
 
 [dependencies]
-consensus-dag = { version = "0.2.0", path = "../consensus-dag", package = "chimera-consensus-dag" }
+consensus-dag = { version = "0.3.0", path = "../consensus-dag", package = "chimera-consensus-dag" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"

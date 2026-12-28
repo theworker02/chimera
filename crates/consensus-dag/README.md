@@ -2,8 +2,8 @@
 
 Raft KV + DAG-ready consensus surfaces.
 
-Package name: `consensus-dag`. See [ADR-0022](../../docs/adr/0022-omniverse-modules.md).
+Package name: `chimera-consensus-dag`. See [ADR-0022](../../docs/adr/0022-omniverse-modules.md).
 
 ```bash
-cargo test -p consensus-dag
+cargo test -p chimera-consensus-dag
 ```

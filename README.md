@@ -69,7 +69,7 @@ flowchart TB
 
 ## Check a local fabric
 
-The source workspace is **0.2.0**. The GitHub v1.0.0 release covers documentation
+The source workspace is **0.3.0** and requires Rust 1.88 or later. The GitHub v1.0.0 release covers documentation
 and branding. The older crates.io 0.1.0 CLI lacks the commands below. Review the
 [current license](LICENSE) before using this checkout.
 
@@ -91,7 +91,7 @@ for ports, timeouts and limits, and [release checks](RELEASING.md) for packaging
 <!-- CRATES-IO-START -->
 ## Crates.io packages
 
-All publishable workspace crates at **v0.1.0** on [crates.io](https://crates.io):
+The 0.3.0 workspace includes these 24 packages. Check the linked registry pages for available versions.
 
 ### Foundation
 
@@ -107,6 +107,7 @@ All publishable workspace crates at **v0.1.0** on [crates.io](https://crates.io)
 - [`chimera-storage-cas`](https://crates.io/crates/chimera-storage-cas)
 - [`chimera-fuser-mount`](https://crates.io/crates/chimera-fuser-mount)
 - [`chimera-consensus-dag`](https://crates.io/crates/chimera-consensus-dag)
+- [`chimera-sql`](https://crates.io/crates/chimera-sql)
 - [`chimera-network-bridge`](https://crates.io/crates/chimera-network-bridge)
 - [`chimera-compiler-jit`](https://crates.io/crates/chimera-compiler-jit)
 

@@ -2,7 +2,12 @@
 
 All notable changes to `chimera` are documented in this file.
 
-## Unreleased
+## [0.3.0] - 2026-12-27
+
+- Set the workspace Rust minimum to 1.88 to match the locked time and darling dependencies.
+- Coordinate 24 registry packages, including the first chimera-sql release. Enable the mesh SQL integration with the `sql` feature.
+- Replace yanked lockfile versions with chacha20 0.10.2, pin-project-lite 0.2.19 and serde, serde_core and serde_derive 1.0.230.
+- The current distribution uses the proprietary terms in LICENSE. Earlier MIT distributions retain their original terms.
 
 - Added local node plans, per-node health diagnostics and startup cleanup.
 - Include the workspace LICENSE in all 23 child crate archives.
