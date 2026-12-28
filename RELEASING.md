@@ -2,6 +2,28 @@
 
 **Do not publish from a laptop unless you intend an irreversible crates.io release.**
 
+## Local verification
+
+Use Cargo 1.99 or newer for the multi-package rehearsal.
+Both dry-run scripts test the workspace, then run
+`cargo package --workspace --exclude chimera-guest --locked --allow-dirty`.
+Cargo verifies the resulting archives together, including unpublished workspace
+dependencies. The guest example is marked `publish = false`. To check just the
+CLI pair, run `cargo package --locked -p chimera-boot -p chimeractl` on a clean tree.
+
+Cargo 1.96 in offline mode can fail with an internal "no hash listed" error
+when unpacking a dependency from its temporary registry. Retry with Cargo 1.99
+and normal index access. Do not bypass verification for publication.
+
+These checks do not validate upload credentials, registry acceptance or name
+ownership. The CLI requires chimera-boot 0.2.0. Publish dependencies before
+dependents and wait for indexing. The GitHub v0.2.0 tag already exists, and
+v1.0.0 was a documentation release. Choose a fresh coordinated tag and verify
+the current proprietary license metadata and included license files before a
+real release. Both upload lists place chimera-sql after chimera-consensus-dag
+and before chimera-mesh. Run `python scripts/check-release-order.py` to check
+that every publishable package appears once, after its local prerequisites.
+
 ## Prerequisites
 - Tag will be `vX.Y.Z` matching `[workspace.package] version`
 - `CRATES_IO_TOKEN` secret configured for the `crates-io` GitHub Environment

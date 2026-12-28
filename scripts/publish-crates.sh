@@ -4,13 +4,8 @@
 #   ./scripts/publish-crates.sh --dry-run     # verify packaging (default)
 #   ./scripts/publish-crates.sh --execute     # REAL publish (IRREVERSIBLE) + index waits
 #
-# First-release note: `cargo publish --dry-run` resolves versioned path-deps against
-# crates.io. Until leaf crates exist on the index, dependents cannot complete a
-# full dry-run verify. In --dry-run mode we therefore:
-#   1) full `cargo publish --dry-run` for crates whose deps are already on crates.io
-#      (or have no workspace path deps)
-#   2) `cargo check -p` for the rest (path resolution), and still halt on errors
-# After the first real leaf publish, subsequent dry-runs of dependents succeed.
+# Cargo can verify unpublished path dependencies when their packages are
+# selected together. Real uploads still wait for each registry version.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -96,31 +91,16 @@ crate_on_index() {
   curl -fsSL -A "chimera-publish-script" "https://crates.io/api/v1/crates/${name}/${ver}" >/dev/null 2>&1
 }
 
+if [[ "$MODE" == "dry-run" ]]; then
+  echo "==> Package and verify workspace archives together (no upload)"
+  cargo package --workspace --exclude chimera-guest --locked --allow-dirty
+  exit 0
+fi
+
 FAILED=0
 for crate in "${CRATES[@]}"; do
   echo "==> ${MODE}: ${crate}"
-  if [[ "$MODE" == "dry-run" ]]; then
-    set +e
-    out="$(cargo publish -p "$crate" --dry-run --allow-dirty 2>&1)"
-    status=$?
-    set -e
-    echo "$out" | tail -n 20
-    if [[ $status -eq 0 ]]; then
-      continue
-    fi
-    if echo "$out" | grep -Eq 'no matching package named|failed to select a version for the requirement|candidate versions found which didn.t match'; then
-      echo "    note: dependency not yet on crates.io at ${VERSION} (first-release). Falling back to cargo check -p ${crate}"
-      if ! cargo check -p "$crate"; then
-        echo "ERROR: check failed for ${crate}" >&2
-        FAILED=1
-        break
-      fi
-      continue
-    fi
-    echo "ERROR: dry-run failed for ${crate}" >&2
-    FAILED=1
-    break
-  else
+  if [[ "$MODE" == "execute" ]]; then
     # crates.io rate-limits *new* crate publishes (a short burst, then roughly one
     # per 10 minutes). For a large first release a 429 is expected, so wait out the
     # server-supplied deadline and retry instead of aborting a partly-done release.

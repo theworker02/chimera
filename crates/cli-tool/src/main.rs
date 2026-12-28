@@ -1,5 +1,7 @@
 //! chimeractl — manage Chimera mesh nodes via the REST management API.
 
+mod fabric;
+
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::time::Duration;
@@ -9,7 +11,10 @@ use clap::{Parser, Subcommand};
 use serde_json::Value;
 
 #[derive(Parser, Debug)]
-#[command(name = "chimeractl", about = "Chimera enterprise mesh control plane CLI")]
+#[command(
+    name = "chimeractl",
+    about = "Chimera enterprise mesh control plane CLI"
+)]
 struct Cli {
     /// Management API base URL
     #[arg(long, env = "CHIMERA_API", default_value = "http://127.0.0.1:7600")]
@@ -29,6 +34,16 @@ enum Commands {
     Status,
     /// Print Prometheus metrics text
     Metrics,
+    /// Check every local fabric node via its public health endpoint
+    Doctor {
+        #[arg(long, default_value_t = 1)]
+        nodes: u32,
+        #[arg(long, default_value_t = 7600)]
+        mgmt_port: u16,
+        /// Print machine-readable results even when nodes fail
+        #[arg(long)]
+        json: bool,
+    },
     /// Spin up a local mesh fabric (N nodes + gateway)
     Up {
         #[arg(long, default_value_t = 1)]
@@ -40,6 +55,9 @@ enum Commands {
         /// Path to chimera binary (default: look beside chimeractl / PATH / cargo)
         #[arg(long)]
         chimera_bin: Option<PathBuf>,
+        /// Print the port plan without starting processes or creating directories
+        #[arg(long)]
+        plan: bool,
         /// Keep running in foreground until Ctrl-C
         #[arg(long, default_value_t = true)]
         foreground: bool,
@@ -160,7 +178,9 @@ enum FreightCmd {
 
 #[derive(Subcommand, Debug)]
 enum KvCmd {
-    Get { key: String },
+    Get {
+        key: String,
+    },
     Set {
         key: String,
         #[arg(long)]
@@ -373,8 +393,29 @@ fn resolve_chimera_bin(explicit: Option<PathBuf>) -> Result<PathBuf> {
     if let Ok(p) = which_in_path("chimera") {
         return Ok(p);
     }
-    // Fall back to `cargo run` via a wrapper script path marker
-    Ok(PathBuf::from("cargo"))
+    // Spawn the actual binary, never a cargo wrapper that could orphan its child.
+    let build = Command::new("cargo")
+        .args([
+            "build",
+            "--locked",
+            "-p",
+            "chimera-mesh",
+            "--bin",
+            "chimera",
+            "--message-format=json-render-diagnostics",
+        ])
+        .stderr(Stdio::inherit())
+        .output()
+        .context("building chimera; alternatively pass --chimera-bin")?;
+    if !build.status.success() {
+        bail!("build failed; pass --chimera-bin or run in the Chimera workspace");
+    }
+    String::from_utf8(build.stdout)?
+        .lines()
+        .filter_map(|line| serde_json::from_str::<Value>(line).ok())
+        .filter(|msg| msg["reason"] == "compiler-artifact" && msg["target"]["name"] == "chimera")
+        .find_map(|msg| msg["executable"].as_str().map(PathBuf::from))
+        .context("Cargo did not report a chimera executable")
 }
 
 fn which_in_path(name: &str) -> Result<PathBuf> {
@@ -401,61 +442,23 @@ fn spawn_node(
     data_dir: &Path,
 ) -> Result<Child> {
     std::fs::create_dir_all(data_dir)?;
-    let mut cmd = if bin.file_name().and_then(|s| s.to_str()) == Some("cargo")
-        || bin.file_name().and_then(|s| s.to_str()) == Some("cargo.exe")
-    {
-        let mut c = Command::new(bin);
-        c.args([
-            "run",
-            "-q",
-            "--bin",
-            "chimera",
-            "--",
-            "--name",
-            name,
-            "--no-tui",
-            "--tcp-bind",
-            &format!("127.0.0.1:{tcp}"),
-            "--quic-bind",
-            &format!("127.0.0.1:{quic}"),
-            "--mgmt-bind",
-            &format!("127.0.0.1:{mgmt}"),
-            "--data-dir",
-            &data_dir.to_string_lossy(),
-        ]);
-        c
-    } else {
-        let mut c = Command::new(bin);
-        c.args([
-            "--name",
-            name,
-            "--no-tui",
-            "--tcp-bind",
-            &format!("127.0.0.1:{tcp}"),
-            "--quic-bind",
-            &format!("127.0.0.1:{quic}"),
-            "--mgmt-bind",
-            &format!("127.0.0.1:{mgmt}"),
-            "--data-dir",
-            &data_dir.to_string_lossy(),
-        ]);
-        c
-    };
+    let mut cmd = Command::new(bin);
+    cmd.args([
+        "--name",
+        name,
+        "--no-tui",
+        "--tcp-bind",
+        &format!("127.0.0.1:{tcp}"),
+        "--quic-bind",
+        &format!("127.0.0.1:{quic}"),
+        "--mgmt-bind",
+        &format!("127.0.0.1:{mgmt}"),
+        "--data-dir",
+    ])
+    .arg(data_dir);
     cmd.stdout(Stdio::null()).stderr(Stdio::null());
-    cmd.spawn().with_context(|| format!("spawn {}", bin.display()))
-}
-
-async fn wait_healthy(client: &Client, timeout: Duration) -> Result<()> {
-    let start = std::time::Instant::now();
-    loop {
-        if client.get("/health").await.is_ok() {
-            return Ok(());
-        }
-        if start.elapsed() > timeout {
-            bail!("management API did not become healthy within {timeout:?}");
-        }
-        tokio::time::sleep(Duration::from_millis(400)).await;
-    }
+    cmd.spawn()
+        .with_context(|| format!("spawn {}", bin.display()))
 }
 
 #[tokio::main]
@@ -464,35 +467,59 @@ async fn main() -> Result<()> {
     let client = Client::new(cli.api.clone(), cli.auth.clone());
 
     match cli.cmd {
+        Commands::Doctor {
+            nodes,
+            mgmt_port,
+            json,
+        } => {
+            let checks = fabric::inspect(&fabric::plan(nodes, mgmt_port)?).await?;
+            if json {
+                println!("{}", serde_json::to_string_pretty(&checks)?);
+            } else {
+                for c in &checks {
+                    let state = if c.ready { "ready, wire" } else { "failed:" };
+                    println!("{} 127.0.0.1:{} {state} {}", c.name, c.port, c.detail);
+                }
+            }
+            if checks.iter().any(|c| !c.ready) {
+                bail!("local fabric is not ready");
+            }
+        }
         Commands::Up {
             nodes,
             mgmt_port,
             data_dir,
             chimera_bin,
             foreground,
+            plan,
         } => {
-            let bin = resolve_chimera_bin(chimera_bin)?;
-            let n = nodes.max(1);
-            println!("chimera fabric: spawning {n} node(s) via {}", bin.display());
-            let mut children = Vec::new();
-            for i in 0..n {
-                let name = format!("fabric-{i}");
-                let tcp = (7400 + i * 2) as u16;
-                let quic = (7401 + i * 2) as u16;
-                let mgmt = mgmt_port + i as u16;
-                let dir = data_dir.join(&name);
-                let child = spawn_node(&bin, &name, tcp, quic, mgmt, &dir)?;
-                println!(
-                    "  {name} pid={} tcp={tcp} quic={quic} mgmt=http://127.0.0.1:{mgmt}",
-                    child.id()
-                );
-                children.push(child);
+            let layout = fabric::plan(nodes, mgmt_port)?;
+            if plan {
+                println!("{}", serde_json::to_string_pretty(&layout)?);
+                return Ok(());
             }
-            let primary = Client::new(
-                format!("http://127.0.0.1:{mgmt_port}"),
-                cli.auth.clone(),
-            );
-            wait_healthy(&primary, Duration::from_secs(90)).await?;
+            fabric::preflight(&layout)?;
+            let bin = resolve_chimera_bin(chimera_bin)?;
+            let mut children = fabric::Children::default();
+            for node in &layout {
+                let child = spawn_node(
+                    &bin,
+                    &node.name,
+                    node.tcp,
+                    node.quic,
+                    node.mgmt,
+                    &data_dir.join(&node.name),
+                )?;
+                children.0.push(child);
+                println!(
+                    "  {} tcp={} quic={} mgmt=http://127.0.0.1:{}",
+                    node.name, node.tcp, node.quic, node.mgmt
+                );
+            }
+            tokio::select! {
+                result = fabric::wait(&layout, &mut children) => result?,
+                signal = tokio::signal::ctrl_c() => { signal?; bail!("startup interrupted"); }
+            }
             println!("fabric ready — gateway at http://127.0.0.1:{mgmt_port}");
             println!("quickstart:");
             println!("  chimeractl --api http://127.0.0.1:{mgmt_port} deploy demo --name add1");
@@ -500,15 +527,8 @@ async fn main() -> Result<()> {
             if foreground {
                 println!("Ctrl-C to tear down…");
                 tokio::signal::ctrl_c().await?;
-                for mut c in children {
-                    let _ = c.kill();
-                }
             } else {
-                // Detach: leave children running (caller owns lifecycle)
-                for mut c in children {
-                    let _ = c.try_wait();
-                    std::mem::forget(c);
-                }
+                children.0.clear();
             }
         }
         Commands::Deploy {
@@ -734,7 +754,9 @@ async fn main() -> Result<()> {
             AssetCmd::Get { name } => {
                 println!(
                     "{}",
-                    serde_json::to_string_pretty(&client.get(&format!("/v1/assets/{name}")).await?)?
+                    serde_json::to_string_pretty(
+                        &client.get(&format!("/v1/assets/{name}")).await?
+                    )?
                 );
             }
         },
@@ -861,7 +883,9 @@ fn run_usb(action: UsbCmd) -> Result<()> {
                 typed_serial: confirm_serial,
             };
             let payload_bytes = match payload {
-                Some(p) => Some(std::fs::read(&p).with_context(|| format!("read {}", p.display()))?),
+                Some(p) => {
+                    Some(std::fs::read(&p).with_context(|| format!("read {}", p.display()))?)
+                }
                 None => None,
             };
             let plan = FlashPlan {
@@ -875,17 +899,16 @@ fn run_usb(action: UsbCmd) -> Result<()> {
                 mbr_bootstrap,
             };
             let mut telem = TelemetryStream::new(64);
-            let progress: chimera_boot::ProgressCallback =
-                Box::new(move |p: &FlashProgress| {
-                    eprintln!(
-                        "[{}] {:.1}%  {} B/s  {}/{}",
-                        p.stage,
-                        p.pct(),
-                        p.bytes_per_sec,
-                        p.bytes_done,
-                        p.bytes_total
-                    );
-                });
+            let progress: chimera_boot::ProgressCallback = Box::new(move |p: &FlashProgress| {
+                eprintln!(
+                    "[{}] {:.1}%  {} B/s  {}/{}",
+                    p.stage,
+                    p.pct(),
+                    p.bytes_per_sec,
+                    p.bytes_done,
+                    p.bytes_total
+                );
+            });
             let _ = &mut telem;
             if image {
                 let path = PathBuf::from(&target);
