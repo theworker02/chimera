@@ -2,11 +2,11 @@
 
 ## Goal
 
-In 15â€“45 minutes, verify the Product builds or runs as documented and that proprietary notices are present.
+In 15â€“45 minutes, verify the Product builds or runs as documented and that MIT license notices are present.
 
 ## Steps
 
-1. Confirm root `LICENSE` is proprietary and `ACQUISITION.md` exists.
+1. Confirm root `LICENSE` contains the MIT License and `ACQUISITION.md` exists.
 2. Skim `README.md` install/run claims.
 3. Execute:
 

@@ -2,11 +2,11 @@
 
 ## One paragraph
 
-<img src="./assets/brand/chimera-banner.svg" alt="Chimera Ã¢â‚¬â€ decentralized peer-to-peer compute mesh" width="100%"/> <a href="https://github.com/theworker02/chimera/actions"><img src="https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&label=CI" alt="CI"/></a> <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Proprietary%20(source--available)-00F0FF?labelColor=0A0A0C" alt="License: MIT"/></a>
+<img src="./assets/brand/chimera-banner.svg" alt="Chimera Ã¢â‚¬â€ decentralized peer-to-peer compute mesh" width="100%"/> <a href="https://github.com/theworker02/chimera/actions"><img src="https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&label=CI" alt="CI"/></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-00F0FF?labelColor=0A0A0C" alt="License: MIT"/></a>
 
 ## Strategic read
 
-Chimera is proprietary Product IP associated with `theworker02/chimera`. Acquisition value is the working materials, documentation, and a clear path to either a commercial license or an asset purchase â€” not an open-source community project.
+Chimera is available under the [MIT License](../../LICENSE). The acquisition materials cover the project assets and documentation available for review.
 
 ## Maturity (honest)
 
@@ -15,7 +15,7 @@ Chimera is proprietary Product IP associated with `theworker02/chimera`. Acquisi
 | Production customers / ARR | Not claimed here â€” verify separately |
 | Filed patents | Not claimed â€” confirm in diligence |
 | Completeness vs README | README + tests are authoritative |
-| License | Proprietary; sale/license required |
+| License | MIT |
 
 ## Buyer next step
 

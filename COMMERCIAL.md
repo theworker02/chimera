@@ -1,33 +1,29 @@
-# Commercial licensing — chimera
+# Commercial use and optional services
 
-chimera is **source-available proprietary software**, not open source.
+Chimera is available under the [MIT License](./LICENSE). No paid license is required for production use, redistribution, embedding, hosted services, or other commercial use.
 
-- **Evaluation:** You may view, clone, and try chimera for non-production evaluation under [`LICENSE`](./LICENSE).
-- **Everything else:** Production use, redistribution, SaaS/hosted offerings, CI gates for shipping products, and other commercial use require a **paid commercial license**.
+Include the copyright and permission notices from [LICENSE](./LICENSE) in all copies or substantial portions of the software.
 
-This file describes how to inquire about a commercial license. It is **not** legal advice and is **not** itself a binding quote or purchase agreement.
+## Optional agreements
 
-## What a commercial license typically covers
+Separate agreements may cover support or deployment services. Topics can include:
 
-Commercial terms are negotiated case-by-case. Topics often include:
-
-- Production and internal business use
-- Redistribution / OEM embedding (if needed)
-- Hosted / SaaS / multi-tenant use
 - Support or update expectations (if offered)
 - Seat, org, or deployment scope
 
-## How to buy / inquire
+## How to inquire
 
 1. Open a private channel with GitHub **[@theworker02](https://github.com/theworker02)** (preferred).
-2. Reference **chimera** and whether you need: production use, redistribution, SaaS, or acquisition / partnership.
+2. Reference **chimera** and describe the support, deployment, acquisition, or partnership you have in mind.
 3. Include approximate company size, use case, and timeline.
 
-Optional: open a GitHub Discussion or Issue titled `Commercial license inquiry` with non-sensitive details only — do not paste secrets.
+Optional: open a GitHub Discussion or Issue titled `Commercial inquiry` with non-sensitive details only — do not paste secrets.
 
-## License transition & enforcement
+This file is not legal advice or a binding quote or purchase agreement.
 
-Read [`LICENSE_TRANSITION_NOTICE.md`](./LICENSE_TRANSITION_NOTICE.md) for the diligence-ready letter on historical open-source copies versus current proprietary terms, and enforcement by the copyright holder and/or any acquirer/successor.
+## License history
+
+[LICENSE_TRANSITION_NOTICE.md](./LICENSE_TRANSITION_NOTICE.md) documents an earlier transition. For the current version, see [LICENSE](./LICENSE).
 
 ## Contact
 
@@ -36,4 +32,4 @@ Read [`LICENSE_TRANSITION_NOTICE.md`](./LICENSE_TRANSITION_NOTICE.md) for the di
 
 ## After sale
 
-A completed acquisition or commercial license does **not** automatically convert chimera to open source. Post-closing rights are only those granted in the definitive agreement; absent an express open-source relicense, the Product stays proprietary.
+Refer to the definitive agreement for any additional rights or services included in a sale.
