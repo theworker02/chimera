@@ -5,19 +5,19 @@
 **Default branch:** `main`  
 **Primary language:** Rust  
 **Status:** Diligence briefing only. **No acquisition has occurred** by virtue of this file.  
-**License:** Proprietary â€” sale, written commercial license, or completed asset transfer required (see root `LICENSE`).  
+**License:** [MIT](./LICENSE).
 **Valuation:** Not stated.  
 **Contact:** GitHub [@theworker02](https://github.com/theworker02) Â· [thanks.dev/u/gh/theworker02](https://thanks.dev/u/gh/theworker02)
 
-> Cloning or forking this repository does **not** grant production, redistribution, SaaS, OEM, or commercial rights.
+> Commercial use is permitted under the MIT License. No acquisition is required.
 
 ---
 
 ## 1. Executive thesis
 
-<img src="./assets/brand/chimera-banner.svg" alt="Chimera Ã¢â‚¬â€ decentralized peer-to-peer compute mesh" width="100%"/> <a href="https://github.com/theworker02/chimera/actions"><img src="https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&label=CI" alt="CI"/></a> <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Proprietary%20(source--available)-00F0FF?labelColor=0A0A0C" alt="License: MIT"/></a>
+<img src="./assets/brand/chimera-banner.svg" alt="Chimera Ã¢â‚¬â€ decentralized peer-to-peer compute mesh" width="100%"/> <a href="https://github.com/theworker02/chimera/actions"><img src="https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&label=CI" alt="CI"/></a> <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-00F0FF?labelColor=0A0A0C" alt="License: MIT"/></a>
 
-**Why a buyer cares:** Chimera packages transferable product IP â€” source, docs, in-repo brand assets, and a diligence room under `docs/acquisition/` â€” under a clear proprietary posture so diligence can proceed without mistaking the repo for open source.
+**Why a buyer cares:** Chimera packages source, documentation, in-repo brand assets, and a diligence room under `docs/acquisition/` for review.
 
 ---
 
@@ -28,7 +28,7 @@
 | Product | Chimera |
 | Repo | `theworker02/chimera` |
 | Language | Rust |
-| Open source? | **No** â€” proprietary |
+| Open source? | Yes, MIT |
 | Rightsholder | theworker02 |
 | Diligence pack | `docs/acquisition/` |
 
@@ -51,7 +51,7 @@
 
 ## 3. Problem / opportunity
 
-Teams evaluating Chimera typically need either (a) a commercial right to run or embed it, or (b) outright ownership of the Product IP for strategic build-out. Public GitHub visibility without a proprietary license creates false assumptions about free production use. This brief and the linked data room make the commercial path explicit.
+Teams can run or embed Chimera under the MIT License. This brief and the linked data room describe the separate option of acquiring product assets.
 
 ---
 
@@ -161,7 +161,7 @@ Commercial terms (price, earnouts, escrow) are negotiated under NDA with counsel
 
 | Document | Purpose |
 |----------|---------|
-| `LICENSE` | Proprietary â€” no default grant |
+| `LICENSE` | MIT License |
 | `docs/acquisition/README.md` | Data-room index |
 | `docs/acquisition/EXECUTIVE_SUMMARY.md` | One-page thesis |
 | `README.md` | Product overview |

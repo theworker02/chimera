@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/theworker02/chimera/actions"><img src="https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&label=CI" alt="CI"/></a>
   <a href="https://github.com/theworker02/chimera/releases/latest"><img src="https://img.shields.io/github/v/release/theworker02/chimera?label=release&amp;sort=date" alt="Latest release"/></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Proprietary%20(source--available)-00F0FF?labelColor=0A0A0C" alt="License: Proprietary"/></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-00F0FF?labelColor=0A0A0C" alt="License: MIT"/></a>
   <a href="https://crates.io/crates/chimera-mesh"><img src="https://img.shields.io/badge/crates.io-chimera--mesh-FFB800?labelColor=0A0A0C" alt="crates.io"/></a>
   <a href="https://theworker02.github.io/chimera/"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-00F0FF?labelColor=0A0A0C" alt="Docs"/></a>
   <a href="./CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/code%20of%20conduct-Contributor%20Covenant-FFB800?labelColor=0A0A0C" alt="Code of Conduct"/></a>
@@ -447,6 +447,6 @@ cargo check --features ml-agent      # ML agent stub
 
 ## License
 
-**Source-available proprietary** — evaluation under [LICENSE](./LICENSE); commercial / production use via [COMMERCIAL.md](./COMMERCIAL.md). See [LICENSE_TRANSITION_NOTICE.md](./LICENSE_TRANSITION_NOTICE.md) and [NOTICE](./NOTICE).
+Chimera is available under the [MIT License](./LICENSE), including for commercial use. See [commercial use and optional services](./COMMERCIAL.md), the [historical license transition](./LICENSE_TRANSITION_NOTICE.md), and [NOTICE](./NOTICE).
 
 See [release history](CHANGELOG.md) for software changes. The [v1.0.0 documentation release](https://github.com/theworker02/chimera/releases/tag/v1.0.0) covers branding and documentation.

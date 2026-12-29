@@ -19,7 +19,7 @@ These checks do not validate upload credentials, registry acceptance or name
 ownership. The CLI requires chimera-boot 0.3.0. Publish dependencies before
 dependents and wait for indexing. The GitHub v0.2.0 tag already exists, and
 v1.0.0 was a documentation release. Use v0.3.0 for this workspace and verify
-the current proprietary license metadata and included license files before a
+the MIT license metadata and included license files before a
 real release. Both upload lists place chimera-sql after chimera-consensus-dag
 and before chimera-mesh. Run `python scripts/check-release-order.py` to check
 that every publishable package appears once, after its local prerequisites.
