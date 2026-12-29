@@ -1,64 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Chimera banner">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Chimera">
   <title>Chimera</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0A0A0C"/>
-      <stop offset="100%" stop-color="#141820"/>
-    </linearGradient>
-  </defs>
-  <rect width="1280" height="320" fill="url(#bg)"/>
-  <!-- faint mesh accents -->
-  <g opacity="0.28" fill="none" stroke="#00F0FF" stroke-width="1.2">
-    <path d="M60 50 L210 35 L340 95 L300 210 L100 185 Z"/>
-    <path d="M920 70 L1110 50 L1210 150 L1060 250 L900 190 Z"/>
-  </g>
-  <!-- hexagonal node mark -->
-  <g transform="translate(96,88) scale(1.55)">
-    <g fill="none" stroke="#00F0FF" stroke-width="2.8" stroke-linecap="round">
-      <path d="M64 18 L96 36 L96 72 L64 90 L32 72 L32 36 Z"/>
-      <path d="M64 18 L64 90"/>
-      <path d="M32 36 L96 72"/>
-      <path d="M96 36 L32 72"/>
-    </g>
+  <rect width="1280" height="320" rx="0" fill="#0A0A0C"/>
+  <g transform="translate(98 28) scale(2.06)">
     <g fill="#00F0FF">
-      <circle cx="64" cy="18" r="5.5"/>
-      <circle cx="96" cy="36" r="5.5"/>
-      <circle cx="96" cy="72" r="5.5"/>
-      <circle cx="64" cy="90" r="5.5"/>
-      <circle cx="32" cy="72" r="5.5"/>
-      <circle cx="32" cy="36" r="5.5"/>
-      <circle cx="64" cy="54" r="7.5"/>
+      <path d="M13 74C9 50 23 28 48 21L31 10C57 11 75 17 88 29L94 40L117 50L110 65L98 70L100 62L83 57L72 60L57 49C35 52 20 64 13 74Z"/>
+      <path d="M16 82Q29 62 54 57C41 68 41 81 52 90C66 102 91 97 114 79C100 103 77 118 52 116C31 114 20 98 16 82Z"/>
+      <path d="M62 65L93 73L83 81L67 76Z"/>
     </g>
-    <circle cx="64" cy="54" r="3.2" fill="#FFB800"/>
+    <path fill="#0A0A0C" d="M58 31L88 39L91 48L74 46Z"/>
+    <path fill="#FFB800" d="M69 37L85 41L86 45L76 43Z"/>
   </g>
-  <!-- wordmark: geometric block letters spelling CHIMERA (path-only for GitHub Camo) -->
-  <g fill="#00F0FF" transform="translate(340,108)">
-    <!-- C -->
-    <path d="M8 8 H52 V22 H26 V50 H52 V64 H8 Z"/>
-    <!-- H -->
-    <path d="M64 8 H80 V28 H104 V8 H120 V64 H104 V40 H80 V64 H64 Z"/>
-    <!-- I -->
-    <path d="M132 8 H148 V64 H132 Z"/>
-    <!-- M -->
-    <path d="M160 64 V8 H180 L200 34 L220 8 H240 V64 H224 V30 L200 52 L176 30 V64 Z"/>
-    <!-- E -->
-    <path d="M252 8 H308 V22 H268 V28 H300 V40 H268 V50 H308 V64 H252 Z"/>
-    <!-- R: stem + open bowl ring + bold diagonal leg (reads as R, not P) -->
-    <path d="M320 8 H338 V64 H320 Z"/>
-    <path d="M338 8 H374 C396 8 396 8 396 26 C396 44 396 44 374 44 H338 V32 H370 C380 32 380 32 380 26 C380 20 380 20 370 20 H338 Z"/>
-    <path d="M348 44 L404 64 H374 L348 52 Z"/>
-    <!-- A -->
-    <path d="M412 64 L436 8 H456 L480 64 H462 L456 48 H432 L426 64 Z M438 36 H450 L444 20 Z"/>
-  </g>
-  <rect x="340" y="196" width="220" height="4" fill="#FFB800"/>
-  <g fill="#A0A4AB" transform="translate(340,224)">
-    <rect x="0" y="0" width="14" height="14" rx="2"/>
-    <rect x="22" y="5" width="70" height="4" rx="2"/>
-    <rect x="100" y="5" width="10" height="4" rx="2" fill="#FFB800"/>
-    <rect x="118" y="5" width="54" height="4" rx="2"/>
-    <rect x="180" y="5" width="10" height="4" rx="2" fill="#FFB800"/>
-    <rect x="198" y="5" width="48" height="4" rx="2"/>
-    <rect x="254" y="5" width="10" height="4" rx="2" fill="#FFB800"/>
-    <rect x="272" y="5" width="70" height="4" rx="2"/>
+  <g transform="translate(408 111) scale(1.53)">
+    <g fill="#F2F7FA" fill-rule="evenodd">
+      <path d="M59 0L51 13H24Q15 13 15 22V42Q15 51 24 51H59L51 64H22Q0 64 0 43V21Q0 0 22 0Z"/>
+      <path d="M71 0H86V25H117V0H132V64H117V38H86V64H71Z"/>
+      <path d="M150 0H165V64H150Z"/>
+      <path d="M183 64V0H199L221 34L243 0H259V64H244V24L224 54H218L198 24V64Z"/>
+      <path d="M277 0H334L326 13H292V25H327V38H292V51H334L326 64H277Z"/>
+      <path d="M347 64V0H388Q408 0 408 20V23Q408 38 393 41L412 64H393L376 43H362V64ZM362 13V30H386Q393 30 393 23V20Q393 13 386 13Z"/>
+      <path d="M418 64L448 0H465L495 64H478L472 50H441L435 64ZM447 37H466L456.5 15Z"/>
+    </g>
   </g>
 </svg>

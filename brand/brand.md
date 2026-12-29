@@ -1,33 +1,34 @@
 # Chimera Brand Guidelines
 
 ## Metaphor
-Chimera is a resilient mesh: independent nodes interlocking into one creature. The mark is a hexagonal node graph with a luminous core — decentralized strength without a master.
+Three cyan shapes form a horned creature in the outline of a C. The separate pieces work together like peers in the compute mesh. A single amber eye sets the direction of the face.
 
 ## Palette
 | Token | Hex | Use |
 |---|---|---|
 | Void Black | `#0A0A0C` | Backgrounds, voids, terminal chrome |
 | Electric Cyan | `#00F0FF` | Primary brand, links, live metrics |
-| Warning Amber | `#FFB800` | Accents, alerts, secondary CTAs |
+| Warning Amber | `#FFB800` | Eye, accents, alerts, secondary CTAs |
+| Ice White | `#F2F7FA` | Wordmark |
 | Neutral Gray | `#A0A4AB` | Supporting copy |
 
 ## Typography
-- Display / wordmark: geometric sans (Segoe UI / Helvetica / Inter as fallbacks in SVG)
+- Wordmark lettering is drawn as SVG paths. Use the supplied artwork to preserve the letter shapes and spacing.
 - Terminal: monospace for protocol / CLI
 
 ## Logo system
 | Asset | Path | Notes |
 |---|---|---|
-| Standalone mark | `assets/brand/chimera-mark.svg` | GitHub avatar / favicon source |
+| Standalone mark | `assets/brand/chimera-mark.svg` | Square avatar |
 | App / CLI icon | `assets/brand/chimera-icon.svg` | Rounded 512² |
 | Horizontal lockup | `assets/brand/chimera-lockup-horizontal.svg` | Docs headers |
 | Stacked wordmark | `assets/brand/chimera-wordmark-stacked.svg` | Tall placements |
 | README banner | `assets/brand/chimera-banner.svg` | Hero |
 
-Export targets: Figma / Illustrator via SVG import. Prefer SVG in git; rasterize PNG @1x/@2x only for stores that require it.
+Keep `brand/chimera-mark.svg` identical to the standalone mark. Use the rounded icon for `docs/logo.svg` and `site/assets/chimera-icon.svg`. The Pages workflow copies the canonical banner, mark and icon into the site during deployment.
 
 ## Clear space
-Keep clear space ≥ one node radius around the mark. Never recolor cyan to purple gradients. Never place the mark on low-contrast mid-grays.
+Preserve the built-in padding around the mark. Keep the cyan silhouette and amber eye on Void Black. Use the icon alone at favicon sizes.
 
 ## CLI / TUI
 Launch banners use electric cyan ANSI (`38;2;0;240;255`) on void-black terminals. See `chimera::brand::ascii_banner`.

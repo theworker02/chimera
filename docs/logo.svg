@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="chimera mark">
-  <rect width="128" height="128" rx="18" fill="#0B1F33"/>
-  <rect x="24" y="78" width="20" height="22" rx="3" fill="none" stroke="#ae391d" stroke-width="4"/>
-  <rect x="50" y="58" width="24" height="42" rx="3" fill="none" stroke="#ae391d" stroke-width="4"/>
-  <rect x="80" y="32" width="28" height="68" rx="3" fill="#ae391d"/>
-  <path d="M28 70l8-10 8 6" fill="none" stroke="#ae391d" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Chimera icon">
+  <title>Chimera icon</title>
+  <rect width="512" height="512" rx="106" fill="#0A0A0C"/>
+  <g transform="translate(0 0) scale(4)">
+    <g fill="#00F0FF">
+      <path d="M13 74C9 50 23 28 48 21L31 10C57 11 75 17 88 29L94 40L117 50L110 65L98 70L100 62L83 57L72 60L57 49C35 52 20 64 13 74Z"/>
+      <path d="M16 82Q29 62 54 57C41 68 41 81 52 90C66 102 91 97 114 79C100 103 77 118 52 116C31 114 20 98 16 82Z"/>
+      <path d="M62 65L93 73L83 81L67 76Z"/>
+    </g>
+    <path fill="#0A0A0C" d="M58 31L88 39L91 48L74 46Z"/>
+    <path fill="#FFB800" d="M69 37L85 41L86 45L76 43Z"/>
+  </g>
 </svg>
