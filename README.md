@@ -314,7 +314,7 @@ Wasm function gateway, latency-aware registry routing, compact Raft KV, autoscal
 | Autoscaler + priority shedder (RT priority >= 200) | **Working** (unit-tested) |
 | `chimeractl up` / `deploy` / `invoke` / `logs` / `scale` | **Working** on Windows |
 | Container / Dockerfile ingest | **Roadmap** |
-| SQL-over-KV | **Roadmap** |
+| [SQL-over-KV](./crates/chimera-sql/) | **Implemented** (minimal SQL subset over KvStore; feature-gated) |
 | gRPC / event triggers | **Roadmap** |
 
 ### Quickstart (&lt;5 commands)
