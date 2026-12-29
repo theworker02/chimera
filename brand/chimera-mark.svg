@@ -1,22 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Chimera mark">
-  <title>Chimera</title>
-  <rect width="128" height="128" fill="#0A0A0C"/>
-  <g transform="translate(0,0)">
-    <g fill="none" stroke="#00F0FF" stroke-width="3" stroke-linecap="round">
-      <path d="M64 18 L96 36 L96 72 L64 90 L32 72 L32 36 Z"/>
-      <path d="M64 18 L64 90"/>
-      <path d="M32 36 L96 72"/>
-      <path d="M96 36 L32 72"/>
-    </g>
-    <g fill="#00F0FF">
-      <circle cx="64" cy="18" r="6"/>
-      <circle cx="96" cy="36" r="6"/>
-      <circle cx="96" cy="72" r="6"/>
-      <circle cx="64" cy="90" r="6"/>
-      <circle cx="32" cy="72" r="6"/>
-      <circle cx="32" cy="36" r="6"/>
-      <circle cx="64" cy="54" r="8"/>
-    </g>
-    <circle cx="64" cy="54" r="3.5" fill="#FFB800"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Chimera mark">
+  <title>Chimera mark</title>
+  <rect width="128" height="128" rx="0" fill="#0A0A0C"/>
+  <g fill="#00F0FF">
+    <path d="M13 74C9 50 23 28 48 21L31 10C57 11 75 17 88 29L94 40L117 50L110 65L98 70L100 62L83 57L72 60L57 49C35 52 20 64 13 74Z"/>
+    <path d="M16 82Q29 62 54 57C41 68 41 81 52 90C66 102 91 97 114 79C100 103 77 118 52 116C31 114 20 98 16 82Z"/>
+    <path d="M62 65L93 73L83 81L67 76Z"/>
   </g>
+  <path fill="#0A0A0C" d="M58 31L88 39L91 48L74 46Z"/>
+  <path fill="#FFB800" d="M69 37L85 41L86 45L76 43Z"/>
 </svg>
