@@ -1,225 +1,190 @@
+/* Extend mdBook's default navy theme. Reader-selected themes keep their colors. */
 :root {
-  --navy: #0B1F33;
-  --navy-2: #14324d;
-  --gold: #C9A227;
-  --gold-soft: #e6d08a;
-  --paper: #f4efe3;
-  --card: #fffdf8;
-  --ink: #122433;
-  --muted: #5a6874;
-  --line: #d9d0ba;
-  --code-bg: #0B1F33;
-  --code-fg: #f4efe3;
-  --shadow: 0 18px 40px rgba(11, 31, 51, 0.12);
+    --content-max-width: 810px;
+    --sidebar-width: 292px;
 }
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
+.navy {
+    --bg: #0a0a0c;
+    --fg: #e8eaed;
+    --links: #00f0ff;
+    --sidebar-bg: #101015;
+    --sidebar-fg: #c1c6ce;
+    --sidebar-active: var(--links);
+    --sidebar-spacer: #233339;
+    --icons: #a0a4ab;
+    --icons-hover: var(--links);
+    --inline-code-color: #d7fbff;
+    --table-header-bg: #17262c;
+    --table-alternate-bg: #121218;
+    --table-border-color: #24363c;
+    --searchbar-bg: #121218;
+    --searchbar-fg: var(--fg);
+    --searchbar-border-color: var(--links);
+    --searchresults-header-fg: var(--fg);
+    --search-mark-bg: #ffb800;
+    --accent: #ffb800;
+    --panel: #121218;
+    --line: rgba(0, 240, 255, .18);
 }
-
 body {
-  margin: 0;
-  color: var(--ink);
-  background:
-    radial-gradient(1200px 420px at 10% -10%, rgba(201, 162, 39, 0.16), transparent 55%),
-    linear-gradient(180deg, #f7f3ea 0%, var(--paper) 220px);
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
-  line-height: 1.65;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
 }
-
-.sans, nav, table, .btn, .kicker, footer {
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+.navy .page-wrapper {
+    background: radial-gradient(ellipse 760px 460px at 10% 0, #00f0ff17, transparent 60%),
+                radial-gradient(ellipse 600px 400px at 95% 0, #ffb80010, transparent 60%);
 }
-
-a {
-  color: var(--navy);
-  text-decoration-color: var(--gold);
-  text-underline-offset: 0.18em;
+.menu-bar {
+    border-bottom: 1px solid var(--line, var(--sidebar-spacer));
 }
-
-a:hover { color: #081524; }
-
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 1.4rem;
-  background: rgba(11, 31, 51, 0.96);
-  color: #fff;
-  border-bottom: 3px solid var(--gold);
-  backdrop-filter: blur(8px);
+.menu-title {
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--fg);
 }
-
-.nav a { color: #fff; text-decoration: none; }
-.nav .links { display: flex; gap: 1.1rem; font-size: 0.92rem; letter-spacing: 0.02em; }
-.nav .links a:hover { color: var(--gold-soft); }
-.nav .brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
+.sidebar .sidebar-scrollbox {
+    padding: 16px;
 }
-.nav img { width: 32px; height: 32px; }
-
-.hero {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 3.2rem 1.4rem 1.4rem;
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 1.4rem;
-  align-items: center;
+.chapter {
+    font-size: 1.4rem;
 }
-
-.hero img {
-  width: 96px;
-  height: 96px;
-  filter: drop-shadow(0 10px 18px rgba(11, 31, 51, 0.25));
+.chapter li.chapter-item {
+    margin: 2px 0;
 }
-
-.kicker {
-  margin: 0 0 0.35rem;
-  color: var(--gold);
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 700;
+.chapter li a {
+    padding: 6px 10px;
+    border-radius: 5px;
 }
-
-h1 {
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  line-height: 1.12;
-  color: var(--navy);
+.chapter li a.active {
+    background: var(--theme-hover);
+    font-weight: 600;
 }
-
-.lede {
-  margin: 0.7rem 0 0;
-  max-width: 62ch;
-  font-size: 1.15rem;
-  color: var(--muted);
+.navy .chapter li a.active {
+    background: #00f0ff12;
+    box-shadow: inset 3px 0 var(--links);
 }
-
-.badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
-.badge {
-  display: inline-block;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--gold);
-  color: var(--navy);
-  background: rgba(201, 162, 39, 0.12);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  border-radius: 999px;
+.chapter li.part-title {
+    color: var(--accent, var(--sidebar-active));
+    text-transform: uppercase;
+    font-size: 1.15rem;
+    letter-spacing: .09em;
+    margin: 26px 10px 8px;
 }
-
-.wrap {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0 1.4rem 4rem;
+main {
+    padding: 20px 0 44px;
+    overflow-wrap: anywhere;
 }
-
-section {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1.5rem 1.6rem 1.35rem;
-  margin: 1.1rem 0;
-  box-shadow: var(--shadow);
+main p, main li {
+    line-height: 1.6;
 }
-
-h2 {
-  margin: 0 0 0.7rem;
-  color: var(--navy);
-  font-size: 1.35rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 2px solid var(--gold);
-  display: inline-block;
+main h1 {
+    font-size: clamp(2.8rem, 4vw, 4rem);
+    letter-spacing: -.025em;
+    line-height: 1.15;
 }
-
-h3 { color: var(--navy-2); margin: 1.1rem 0 0.4rem; }
-
-p { margin: 0.55rem 0; }
-
-ul, ol { margin: 0.4rem 0 0.7rem; padding-left: 1.2rem; }
-
-pre, code, kbd {
-  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+main h2 {
+    margin: 1.85em 0 .7em;
+    font-size: 2.1rem;
 }
-
-code, kbd {
-  background: #efe8d6;
-  padding: 0.08em 0.38em;
-  border-radius: 4px;
-  font-size: 0.92em;
+.navy .content main h2 .header {
+    color: var(--links);
+    text-transform: uppercase;
+    font-size: 1.85rem;
+    letter-spacing: .04em;
 }
-
-pre {
-  background: var(--code-bg);
-  color: var(--code-fg);
-  padding: 1rem 1.1rem;
-  overflow-x: auto;
-  border-radius: 10px;
-  border-left: 5px solid var(--gold);
-  font-size: 0.9rem;
-  line-height: 1.5;
+pre code.language-bash {
+    white-space: pre-wrap;
+    font-size: 1.3rem;
+    overflow-wrap: anywhere;
 }
-
-pre code { background: transparent; color: inherit; padding: 0; }
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 0.7rem 0 0.2rem;
-  font-size: 0.95rem;
+.navy pre code {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 16px;
 }
-
-th, td {
-  text-align: left;
-  padding: 0.55rem 0.6rem;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
+main table {
+    display: block;
+    overflow-x: auto;
 }
-
-th {
-  color: var(--navy);
-  background: #f3ead3;
-  font-weight: 700;
+/* Keep the introduction usable as plain Markdown on GitHub, too. */
+#chimera-handbook {
+    font-size: clamp(3.2rem, 4vw, 4.8rem);
+    margin-bottom: 16px;
 }
-
-.callout {
-  background: #0B1F33;
-  color: #f7f3ea;
-  border-radius: 12px;
-  padding: 1rem 1.15rem;
-  margin: 0.9rem 0 0.2rem;
+#chimera-handbook::before {
+    content: "";
+    float: right;
+    width: 148px;
+    height: 148px;
+    margin: 0 0 20px 36px;
+    background: url("logo.svg") center / contain no-repeat;
 }
-.callout strong { color: var(--gold-soft); }
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+#chimera-handbook + p {
+    font-size: 1.8rem;
+    max-width: 64ch;
 }
-
-.ok { color: #1d6b3a; font-weight: 700; }
-.fail { color: #9b2c2c; font-weight: 700; }
-
-footer {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0 1.4rem 2.5rem;
-  color: var(--muted);
-  font-size: 0.92rem;
+#chimera-handbook + p + p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
 }
-
-@media (max-width: 760px) {
-  .hero, .grid-2 { grid-template-columns: 1fr; }
-  .nav { flex-direction: column; align-items: flex-start; }
+#chimera-handbook + p + p a {
+    padding: 10px 16px;
+    border: 1px solid var(--line, currentColor);
+    border-radius: 6px;
+    background: var(--panel, var(--sidebar-bg));
+    font-weight: 600;
+}
+.navy #chimera-handbook + p + p a:first-child {
+    background: var(--accent);
+    color: var(--bg);
+}
+#guides {
+    clear: both;
+    padding-top: 28px;
+    border-top: 1px solid var(--line, var(--sidebar-spacer));
+}
+#guides + ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+    gap: 14px;
+    padding: 0;
+    list-style: none;
+}
+#guides + ul li {
+    position: relative;
+    padding: 18px 20px;
+    background: var(--panel, var(--sidebar-bg));
+    border: 1px solid var(--line, var(--sidebar-spacer));
+    border-radius: 9px;
+    font-size: 1.5rem;
+}
+#guides + ul a {
+    display: inline-block;
+    margin-bottom: 5px;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+#guides + ul a::after {
+    content: "↗";
+    position: absolute;
+    inset: 0;
+    padding: 16px 20px;
+    text-align: right;
+}
+#guides + ul li:is(:hover, :focus-within) {
+    border-color: var(--links);
+}
+@media (max-width: 620px) {
+    main { padding-top: 4px; }
+    #chimera-handbook::before {
+        float: none;
+        display: block;
+        width: 72px;
+        height: 72px;
+        margin: 0 0 16px;
+    }
+    #chimera-handbook + p { font-size: 1.65rem; }
+    #chimera-handbook + p + p a { font-size: 1.45rem; }
 }

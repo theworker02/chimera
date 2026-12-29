@@ -1,23 +1,29 @@
-# Chimera documentation
+# Chimera handbook
 
-[![Workspace checks](https://img.shields.io/github/actions/workflow/status/theworker02/chimera/ci.yml?branch=main&style=flat-square&label=workspace%20CI)](https://github.com/theworker02/chimera/actions/workflows/ci.yml)
-[![Chimera documentation](https://img.shields.io/badge/docs-handbook-126D72?style=flat-square)](https://theworker02.github.io/chimera/book/)
+Chimera connects machines on a local network into a peer-to-peer compute mesh. Peers discover each other, share work, and run WebAssembly tasks without a central scheduler.
 
-Portal built with [mdBook](https://rust-lang.github.io/mdBook/). From the repo root:
+[Set up a local mesh](guides/local-mesh.md) [Chimera home](https://theworker02.github.io/chimera/)
 
-```bash
-mdbook build docs/
-# output: docs/book/
-```
+## Guides
 
-| Area | Path |
-|---|---|
-| Brand guidelines | [`../brand/brand.md`](../brand/brand.md) |
-| ADRs | [`adr/`](./adr/) |
-| RFCs | [`rfc/`](./rfc/) |
-| Guides | [`guides/`](./guides/) |
-| Nano-Kernel | [`../crates/core-nano/`](../crates/core-nano/) |
-| Nexus (scheduler-rt) | [`../crates/scheduler-rt/`](../crates/scheduler-rt/) |
-| Releasing | [`../RELEASING.md`](../RELEASING.md) |
+- [Local mesh](guides/local-mesh.md)\
+  Start two nodes and submit your first job.
+- [Wasm guests](guides/wasm-guest.md)\
+  Build a module and run it on the mesh.
+- [Nano-Kernel targets](guides/cnk-targets.md)\
+  Test on a host or check a bare-metal build.
+- [Contributing](guides/contributing.md)\
+  Prepare a patch and run the workspace checks.
 
-See [SUMMARY.md](./SUMMARY.md) for the full table of contents (ADRs 0001–0024, RFCs 0001–0007, guides).
+## Architecture and protocols
+
+The [architecture decision records](adr/0001-quic-transport.md) explain design choices such as [sandboxing](adr/0002-wasmtime-sandbox.md) and [service routing](adr/0014-service-routing.md). The [RFCs](rfc/0001-wire-protocol.md) describe how peers exchange messages, verify [compute receipts](rfc/0002-compute-receipts.md), and handle [protocol versions](rfc/0004-protocol-versioning.md).
+
+## Project resources
+
+- [Brand guidelines](https://github.com/theworker02/chimera/blob/main/brand/brand.md)
+- [Nano-Kernel source](https://github.com/theworker02/chimera/tree/main/crates/core-nano)
+- [Scheduler source](https://github.com/theworker02/chimera/tree/main/crates/scheduler-rt)
+- [Release process](https://github.com/theworker02/chimera/blob/main/RELEASING.md)
+
+To preview the handbook from the repository root, run `mdbook serve docs/` and open the local URL it prints.

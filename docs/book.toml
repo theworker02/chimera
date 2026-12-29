@@ -1,5 +1,5 @@
 [book]
-title = "Chimera Documentation"
+title = "Chimera Handbook"
 description = "ADRs, RFCs, and guides for the Chimera mesh"
 authors = ["Chimera Contributors"]
 language = "en"
@@ -11,4 +11,6 @@ create-missing = false
 
 [output.html]
 default-theme = "navy"
+additional-css = ["styles.css"]
+no-section-label = true
 git-repository-url = "https://github.com/theworker02/chimera"
